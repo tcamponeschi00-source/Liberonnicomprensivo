@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #a1271f;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: theme('colors.paper');
+  color: theme('colors.ink');
+  font-family: var(--font-source-serif), Georgia, serif;
+}
+
+/* Link con colore di accento gestito dalla variabile CSS. */
+a {
+  color: inherit;
+}
+
+/* Effetto capolettera sul primo paragrafo del corpo articolo. */
+.article-body > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 900;
+  font-size: 4.2rem;
+  line-height: 0.82;
+  padding-right: 0.6rem;
+  padding-top: 0.4rem;
+  color: var(--accent);
+}
+
+.article-body p {
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+  font-size: 1.15rem;
+}
+
+/* Utility per il colore di accento applicato via inline style var(--accent). */
+.text-accent { color: var(--accent); }
+.bg-accent { background-color: var(--accent); }
+.border-accent { border-color: var(--accent); }
+
+/* Nascondiamo la scrollbar orizzontale del carosello mantenendo lo scroll. */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
